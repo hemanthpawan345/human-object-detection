@@ -1,0 +1,19 @@
+# Node dependencies
+node_modules/
+
+# Environment variables
+.env
+server/.env
+client/.env
+
+# Uploaded media files
+uploads/
+server/uploads/
+
+# Python virtual environment
+venv/
+ml-service/venv/
+
+# Build outputs
+dist/
+client/build/
