@@ -4,6 +4,7 @@ import connectDB from "./config/db.js";
 
 //.env config
 dotenv.config();
+
 //connect to mongo DB
 connectDB();
 
