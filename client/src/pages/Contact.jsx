@@ -1,9 +1,15 @@
+import MainLayout from "../components/layout/MainLayout";
+
 const Contact = () => (
-  <main className="center-page">
-    <h1>Contact</h1>
-    <p>Developed by Hemanth</p>
-    <p>Email: your-email@example.com</p>
-  </main>
+  <>
+    <MainLayout showFooter={false}>
+      <div className="container mt-5">
+        <h3>Contact</h3>
+        <p>Name: Hemanth Pawan</p>
+        <p>Email: hemanthpawan059@gmail.com</p>
+      </div>
+    </MainLayout>
+  </>
 );
 
 export default Contact;

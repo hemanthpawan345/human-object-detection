@@ -1,35 +1,31 @@
-import Header from "../components/layout/Header";
-import { useNavigate } from "react-router-dom";
-import { logout } from "../utils/auth";
+import MainLayout from "../components/layout/MainLayout";
+import { Link } from "react-router-dom";
 
 const Dashboard = () => {
-  const navigate = useNavigate();
-
   return (
     <>
-      <Header title="Dashboard" showProfile={true} />
+      <MainLayout>
+        <div className="container mt-5">
+          <h2 className="mb-4">Welcome</h2>
 
-      <main className="center-page">
-        <h1>Welcome</h1>
+          <div className="row g-4">
+            <div className="col-md-6">
+              <Link
+                to="/detect/upload"
+                className="card p-4 text-decoration-none"
+              >
+                <h5>Upload Image / Video</h5>
+              </Link>
+            </div>
 
-        <div className="card-row">
-          <div className="card" onClick={() => navigate("/detect/upload")}>
-            Upload Image / Video
-          </div>
-
-          <div className="card" onClick={() => navigate("/detect/live")}>
-            Live Detection
+            <div className="col-md-6">
+              <Link to="/detect/live" className="card p-4 text-decoration-none">
+                <h5>Live Detection</h5>
+              </Link>
+            </div>
           </div>
         </div>
-
-        <button className="secondary-btn"
-          onClick={() => {
-            logout();
-            navigate("/login");
-          }}>
-          Logout
-        </button>
-      </main>
+      </MainLayout>
     </>
   );
 };

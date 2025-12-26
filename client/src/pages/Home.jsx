@@ -1,26 +1,26 @@
 import { Link } from "react-router-dom";
-import Header from "../components/layout/Header";
-import Footer from "../components/layout/Footer";
+import MainLayout from "../components/layout/MainLayout";
 
 const Home = () => {
   return (
     <>
-      <Header title="Human Object Detection" showProfile={false} />
+      <MainLayout center>
+        <div className="container text-center mt-5">
+          <h1>Detect Humans Using AI</h1>
+          <p className="text-muted">
+            Upload images, videos, or use live camera feed.
+          </p>
 
-      <main className="center-page">
-        <h1>Detect Humans Using AI</h1>
-        <p>
-          Upload images, videos, or use live camera feed to detect humans
-          with bounding boxes.
-        </p>
-
-        <div className="action-row">
-          <Link to="/register" className="primary-btn">Sign Up</Link>
-          <Link to="/login" className="secondary-btn">Sign In</Link>
+          <div className="d-flex justify-content-center gap-3 mt-4">
+            <Link to="/register" className="btn btn-primary btn-lg">
+              Sign Up
+            </Link>
+            <Link to="/login" className="btn btn-outline-secondary btn-lg">
+              Sign In
+            </Link>
+          </div>
         </div>
-      </main>
-
-      <Footer />
+      </MainLayout>
     </>
   );
 };

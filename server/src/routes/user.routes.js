@@ -9,4 +9,19 @@ router.get("/me", protect, async (req, res) => {
   res.json(user);
 });
 
+router.put("/me", protect, async (req, res) => {
+  const { displayName, avatarUrl } = req.body;
+
+  const user = await User.findByIdAndUpdate(
+    req.userId,
+    {
+      "profile.displayName": displayName,
+      "profile.avatarUrl": avatarUrl,
+    },
+    { new: true }
+  ).select("-passwordHash");
+
+  res.json(user);
+});
+
 export default router;

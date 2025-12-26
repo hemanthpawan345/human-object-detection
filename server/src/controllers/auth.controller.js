@@ -8,6 +8,12 @@ import { sendOtpEmail } from "../utils/sendOtp.js";
 export const requestOtp = async (req, res) => {
   const { email } = req.body;
 
+  const existingUser = await User.findOne({ email });
+  if (existingUser) {
+    return res.status(409).json({
+      message: "Email already registered",
+    });
+  }
   const otp = Math.floor(100000 + Math.random() * 900000).toString();
   const otpHash = await bcrypt.hash(otp, 10);
 
@@ -26,7 +32,13 @@ export const requestOtp = async (req, res) => {
 
 export const verifyOtpAndRegister = async (req, res) => {
   const { email, otp, password } = req.body;
-
+  
+  const existingUser = await User.findOne({ email });
+  if (existingUser) {
+    return res.status(409).json({
+      message: "Email already registered",
+    });
+  }
   const record = await Otp.findOne({ email });
   if (!record) {
     return res.status(400).json({ message: "OTP expired or not found" });
