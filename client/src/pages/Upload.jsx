@@ -3,7 +3,7 @@ import MainLayout from "../components/layout/MainLayout";
 import { useToast } from "../context/ToastContext";
 import axios from "axios";
 
-const YOLO_API = "http://localhost:3002";
+const YOLO_API = process.env.REACT_APP_YOLO_API_URL;
 
 const Upload = () => {
   const { showToast } = useToast();

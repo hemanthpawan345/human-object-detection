@@ -1,6 +1,6 @@
 import axios from "axios";
 
-const API = "http://localhost:3001/api";
+const API = process.env.REACT_APP_API_BASE_URL;
 
 export const login = (data) =>
   axios.post(`${API}/auth/login`, data);

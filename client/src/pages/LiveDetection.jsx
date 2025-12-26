@@ -2,6 +2,8 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import { useToast } from "../context/ToastContext";
 import MainLayout from "../components/layout/MainLayout";
 
+const YOLO_API = process.env.REACT_APP_YOLO_API_URL;
+
 const LiveDetection = () => {
   const videoRef = useRef(null);
   const canvasRef = useRef(null);
@@ -46,7 +48,7 @@ const LiveDetection = () => {
       formData.append("file", blob, "frame.jpg");
 
       try {
-        const res = await fetch("http://localhost:3002/detect/image", {
+        const res = await fetch(`${YOLO_API}/detect/image`, {
           method: "POST",
           body: formData,
         });
